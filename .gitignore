@@ -1,0 +1,22 @@
+# Node
+node_modules/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Local DBs
+*.db
+*.db-journal
+
+# Local logs/pids
+**/*.log
+**/pid
+
+# Mock/e2e dirs
+server/.mock-hostedclaws/
+server/.e2e-hostedclaws/
+server/.e2e-hostedclaws.real/
+
+# OS
+.DS_Store
