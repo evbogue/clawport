@@ -1,0 +1,19 @@
+{
+  "name": "hostedclaws-dashboard",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test:e2e": "playwright test",
+    "test:e2e:real": "E2E_REAL=1 playwright test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1"
+  }
+}
