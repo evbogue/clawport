@@ -6,19 +6,19 @@ Wants=network-online.target
 [Service]
 Type=simple
 # MVP default: run as a dedicated service user.
-# Create it with: sudo useradd --system --home /srv/hostedclaws --shell /usr/sbin/nologin openclaw
+# Create it with: sudo useradd --system --home /srv/clawport --shell /usr/sbin/nologin openclaw
 User=openclaw
 
-WorkingDirectory=/srv/hostedclaws/claws/%i/workspace
-EnvironmentFile=/srv/hostedclaws/claws/%i/env
+WorkingDirectory=/srv/clawport/claws/%i/workspace
+EnvironmentFile=/srv/clawport/claws/%i/env
 
 # ---- IMPORTANT ----
 # You must edit ExecStart to match your OpenClaw CLI and how it accepts bind/port.
 # We keep env vars stable so you only adjust this one line later.
 #
 # Example patterns (choose one that matches your OpenClaw):
-#   ExecStart=/usr/local/bin/openclaw gateway start --bind ${CLAW_BIND_IP} --port ${CLAW_PORT} --workspace /srv/hostedclaws/claws/%i/workspace
-#   ExecStart=/usr/local/bin/openclaw gateway start --config /srv/hostedclaws/claws/%i/config.json
+#   ExecStart=/usr/local/bin/openclaw gateway start --bind ${CLAW_BIND_IP} --port ${CLAW_PORT} --workspace /srv/clawport/claws/%i/workspace
+#   ExecStart=/usr/local/bin/openclaw gateway start --config /srv/clawport/claws/%i/config.json
 #
 ExecStart=/usr/local/bin/openclaw gateway start
 

@@ -13,13 +13,13 @@ if [[ -z "$ID" || -z "$PORT" || -z "$TS_IP" ]]; then
   exit 2
 fi
 
-BASE="/srv/hostedclaws/claws/${ID}"
+BASE="/srv/clawport/claws/${ID}"
 
 mkdir -p "${BASE}/workspace"
-chown -R openclaw:openclaw "/srv/hostedclaws" || true
+chown -R openclaw:openclaw "/srv/clawport" || true
 
 cat > "${BASE}/env" <<EOF
-# HostedClaws env for ${ID}
+# Clawport env for ${ID}
 CLAW_ID=${ID}
 CLAW_PORT=${PORT}
 CLAW_BIND_IP=${TS_IP}

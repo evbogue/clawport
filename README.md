@@ -1,8 +1,8 @@
-# HostedClaws (bare-bones)
+# Clawport (bare-bones)
 
 A tiny web dashboard that provisions **one OpenClaw gateway process per customer** ("claw") on a single host.
 
-- Each claw gets its own directory under `~/.hostedclaws/claws/<id>/`
+- Each claw gets its own directory under `~/.clawport/claws/<id>/`
   - `workspace/` (WorkingDirectory)
   - `openclaw_home/` (OPENCLAW_HOME)
   - `stdout.log`, `stderr.log`, `pid`
@@ -37,19 +37,19 @@ Open:
 Click **Create** in the UI. The dashboard will:
 - allocate an id
 - allocate a free port in 41000–41999
-- create `~/.hostedclaws/claws/<id>/...`
+- create `~/.clawport/claws/<id>/...`
 - spawn:
 
 ```bash
-OPENCLAW_HOME=~/.hostedclaws/claws/<id>/openclaw_home \
+OPENCLAW_HOME=~/.clawport/claws/<id>/openclaw_home \
   openclaw gateway run --dev --allow-unconfigured --bind loopback --port <port> --force
 ```
 
 ## Logs
 
 The UI tails per-claw log files:
-- `~/.hostedclaws/claws/<id>/stdout.log`
-- `~/.hostedclaws/claws/<id>/stderr.log`
+- `~/.clawport/claws/<id>/stdout.log`
+- `~/.clawport/claws/<id>/stderr.log`
 
 ## Security notes (MVP)
 
@@ -60,5 +60,5 @@ The UI tails per-claw log files:
 
 - add firewall rule to only allow port range on `tailscale0`
 - run the dashboard as its own systemd service
-- use a dedicated `openclaw` user + tighter permissions on `/srv/hostedclaws`
+- use a dedicated `openclaw` user + tighter permissions on `/srv/clawport`
 - implement per-claw reverse proxy + auth

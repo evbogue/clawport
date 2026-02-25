@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('dashboard: open + create + delete claw keeps UI responsive', async ({ page, context }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'HostedClaws' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Clawport' })).toBeVisible();
 
   const initialRows = await page.locator('#tbody tr').count();
 

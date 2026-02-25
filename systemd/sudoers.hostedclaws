@@ -1,13 +1,13 @@
 # Allow the dashboard user to manage ONLY openclaw@*.service and read their logs.
 # Install with:
-#   sudo visudo -f /etc/sudoers.d/hostedclaws
+#   sudo visudo -f /etc/sudoers.d/clawport
 # and paste this file, editing USER.
 
 # Replace YOUR_USER with the Unix user running the dashboard
-User_Alias HOSTEDCLAWS_USER = YOUR_USER
+User_Alias CLAWPORT_USER = YOUR_USER
 
-Cmnd_Alias HOSTEDCLAWS_SYSTEMCTL = /bin/systemctl start openclaw@*, /bin/systemctl stop openclaw@*, /bin/systemctl restart openclaw@*, /bin/systemctl is-active openclaw@*
-Cmnd_Alias HOSTEDCLAWS_JOURNAL = /bin/journalctl -u openclaw@* -n * --no-pager
-Cmnd_Alias HOSTEDCLAWS_PROVISION = /bin/bash /home/ev/.openclaw/workspace/hostedclaws/scripts/provision-claw.sh *
+Cmnd_Alias CLAWPORT_SYSTEMCTL = /bin/systemctl start openclaw@*, /bin/systemctl stop openclaw@*, /bin/systemctl restart openclaw@*, /bin/systemctl is-active openclaw@*
+Cmnd_Alias CLAWPORT_JOURNAL = /bin/journalctl -u openclaw@* -n * --no-pager
+Cmnd_Alias CLAWPORT_PROVISION = /bin/bash /home/ev/.openclaw/workspace/clawport/scripts/provision-claw.sh *
 
-HOSTEDCLAWS_USER ALL=(root) NOPASSWD: HOSTEDCLAWS_SYSTEMCTL, HOSTEDCLAWS_JOURNAL, HOSTEDCLAWS_PROVISION
+CLAWPORT_USER ALL=(root) NOPASSWD: CLAWPORT_SYSTEMCTL, CLAWPORT_JOURNAL, CLAWPORT_PROVISION

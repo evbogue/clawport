@@ -1,4 +1,4 @@
-# HostedClaws (Node dashboard) — Deploy / Runbook
+# Clawport (Node dashboard) — Deploy / Runbook
 
 This directory contains a minimal web dashboard that provisions “claws” (one OpenClaw Gateway per customer) **without systemd**.
 
@@ -23,7 +23,7 @@ Per-claw state is isolated by setting `OPENCLAW_HOME` to a per-claw directory.
 
 Default base dir (user-writable):
 
-- `~/.hostedclaws/claws/<id>/`
+- `~/.clawport/claws/<id>/`
   - `workspace/` — working directory for that claw
   - `openclaw_home/` — set as `OPENCLAW_HOME` for that claw
   - `pid` — PID of the spawned gateway process (process backend only)
@@ -32,7 +32,7 @@ Default base dir (user-writable):
 
 Override base dir with:
 
-- `HOSTEDCLAWS_BASE_DIR=/some/path`
+- `CLAWPORT_BASE_DIR=/some/path`
 
 ---
 
@@ -44,7 +44,7 @@ SQLite DB file defaults to:
 
 Override with:
 
-- `HOSTEDCLAWS_DB=/path/to/claws.db`
+- `CLAWPORT_DB=/path/to/claws.db`
 
 Schema (table `claws`) is created/migrated automatically on startup.
 
@@ -66,7 +66,7 @@ Notable columns:
 ### Start
 
 ```bash
-cd hostedclaws/server
+cd clawport/server
 npm install
 npm run dev
 ```
@@ -80,7 +80,7 @@ Open:
 - Spawns a detached process:
 
 ```bash
-OPENCLAW_HOME=~/.hostedclaws/claws/<id>/openclaw_home \
+OPENCLAW_HOME=~/.clawport/claws/<id>/openclaw_home \
   openclaw gateway run --dev --allow-unconfigured --bind loopback --port <port> --force
 ```
 
@@ -89,20 +89,20 @@ OPENCLAW_HOME=~/.hostedclaws/claws/<id>/openclaw_home \
 - Or directly:
 
 ```bash
-tail -n 200 ~/.hostedclaws/claws/<id>/stdout.log
+tail -n 200 ~/.clawport/claws/<id>/stdout.log
 ```
 
 ### Paid claws survive reboot (when you start the dashboard)
 - On dashboard startup, it autostarts all DB rows where `tier='paid'`.
 
 ### Free claw TTL cleanup
-- Free claws get `expires_at = now + HOSTEDCLAWS_FREE_TTL_MIN` (default 30 min)
+- Free claws get `expires_at = now + CLAWPORT_FREE_TTL_MIN` (default 30 min)
 - A cleanup loop runs every ~30s and deletes expired free claws.
 
 Disable cleanup:
 
 ```bash
-HOSTEDCLAWS_FREE_TTL_MIN=0 npm run dev
+CLAWPORT_FREE_TTL_MIN=0 npm run dev
 ```
 
 ---
@@ -116,10 +116,10 @@ HOSTEDCLAWS_FREE_TTL_MIN=0 npm run dev
 ### Start
 
 ```bash
-cd hostedclaws/server
+cd clawport/server
 npm install
-HOSTEDCLAWS_BACKEND=podman \
-HOSTEDCLAWS_IMAGE=<your-image-name> \
+CLAWPORT_BACKEND=podman \
+CLAWPORT_IMAGE=<your-image-name> \
 npm run dev
 ```
 
@@ -140,14 +140,14 @@ npm run dev
 Mock-mode e2e (safe; no OpenClaw required):
 
 ```bash
-cd hostedclaws/server
+cd clawport/server
 npm run test:e2e
 ```
 
 Real-mode e2e (uses real backend config; you must have OpenClaw available):
 
 ```bash
-cd hostedclaws/server
+cd clawport/server
 E2E_REAL=1 npm run test:e2e
 ```
 

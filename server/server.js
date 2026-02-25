@@ -8,25 +8,25 @@ import os from 'node:os';
 import path from 'node:path';
 
 const PORT = Number(process.env.DASHBOARD_PORT || 3005);
-const DB_PATH = process.env.HOSTEDCLAWS_DB || new URL('./claws.db', import.meta.url).pathname;
+const DB_PATH = process.env.CLAWPORT_DB || new URL('./claws.db', import.meta.url).pathname;
 
 const SCRIPTS_DIR = new URL('../scripts/', import.meta.url).pathname;
-const MOCK = (process.env.HOSTEDCLAWS_MOCK || '') === '1';
+const MOCK = (process.env.CLAWPORT_MOCK || '') === '1';
 
 // Root for per-claw data (workspace + OPENCLAW_HOME + logs). Must be user-writable.
-const BASE_DIR = process.env.HOSTEDCLAWS_BASE_DIR || (MOCK
-  ? new URL('./.mock-hostedclaws/', import.meta.url).pathname
-  : path.join(os.homedir(), '.hostedclaws', 'claws'));
+const BASE_DIR = process.env.CLAWPORT_BASE_DIR || (MOCK
+  ? new URL('./.mock-clawport/', import.meta.url).pathname
+  : path.join(os.homedir(), '.clawport', 'claws'));
 
 // Backend: "process" (spawn openclaw directly) or "podman" (rootless containers).
-const BACKEND = process.env.HOSTEDCLAWS_BACKEND || 'process';
+const BACKEND = process.env.CLAWPORT_BACKEND || 'process';
 
 // Command used to run a claw (must be on PATH).
-const OPENCLAW_BIN = process.env.HOSTEDCLAWS_OPENCLAW_BIN || 'openclaw';
-const PODMAN_BIN = process.env.HOSTEDCLAWS_PODMAN_BIN || 'podman';
+const OPENCLAW_BIN = process.env.CLAWPORT_OPENCLAW_BIN || 'openclaw';
+const PODMAN_BIN = process.env.CLAWPORT_PODMAN_BIN || 'podman';
 
 // Free claw TTL (minutes). 0 disables auto-cleanup.
-const FREE_TTL_MIN = Number(process.env.HOSTEDCLAWS_FREE_TTL_MIN || '30');
+const FREE_TTL_MIN = Number(process.env.CLAWPORT_FREE_TTL_MIN || '30');
 
 function sh(cmd, args, opts = {}) {
   return execFileSync(cmd, args, {
@@ -191,9 +191,9 @@ function startClawProcess({ id, port }) {
 
   if (BACKEND === 'podman') {
     // Rootless podman container per claw.
-    // NOTE: requires PODMAN_BIN on PATH and an image name set via HOSTEDCLAWS_IMAGE.
-    const image = process.env.HOSTEDCLAWS_IMAGE;
-    if (!image) throw new Error('HOSTEDCLAWS_IMAGE is required for BACKEND=podman');
+    // NOTE: requires PODMAN_BIN on PATH and an image name set via CLAWPORT_IMAGE.
+    const image = process.env.CLAWPORT_IMAGE;
+    if (!image) throw new Error('CLAWPORT_IMAGE is required for BACKEND=podman');
 
     // If container exists, start it; else run it.
     try {
@@ -315,7 +315,7 @@ app.get('/', (req, res) => {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HostedClaws</title>
+  <title>Clawport</title>
   <style>
     body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; margin: 24px; }
     input, button { font-size: 14px; padding: 8px; }
@@ -328,7 +328,7 @@ app.get('/', (req, res) => {
   </style>
 </head>
 <body>
-  <h1>HostedClaws</h1>
+  <h1>Clawport</h1>
   <div class="row">
     <input id="name" placeholder="claw name (optional)" />
     <button onclick="createClaw()">Create</button>
@@ -631,9 +631,9 @@ cleanupExpiredFreeClaws();
 setInterval(cleanupExpiredFreeClaws, 30_000);
 
 app.listen(PORT, () => {
-  console.log(`HostedClaws dashboard listening on http://127.0.0.1:${PORT}`);
+  console.log(`Clawport dashboard listening on http://127.0.0.1:${PORT}`);
   console.log(`DB: ${DB_PATH}`);
   console.log(`BASE_DIR: ${BASE_DIR}`);
   console.log(`BACKEND: ${BACKEND}`);
-  if (BACKEND === 'podman') console.log(`HOSTEDCLAWS_IMAGE: ${process.env.HOSTEDCLAWS_IMAGE || '(missing)'}`);
+  if (BACKEND === 'podman') console.log(`CLAWPORT_IMAGE: ${process.env.CLAWPORT_IMAGE || '(missing)'}`);
 });

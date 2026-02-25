@@ -1,4 +1,4 @@
-# LLM Notes — HostedClaws Node Dashboard (claws.db)
+# LLM Notes — Clawport Node Dashboard (claws.db)
 
 These notes are for another LLM coming in cold to work on this codebase + SQLite DB.
 
@@ -46,8 +46,8 @@ Migrations are done in `ensureDb()` using `PRAGMA table_info(claws)` and conditi
 ### Base dir
 
 `BASE_DIR`:
-- default: `~/.hostedclaws/claws`
-- override: `HOSTEDCLAWS_BASE_DIR`
+- default: `~/.clawport/claws`
+- override: `CLAWPORT_BASE_DIR`
 
 Per-claw paths (see `clawPaths()`):
 - `workspace/`
@@ -58,7 +58,7 @@ Per-claw paths (see `clawPaths()`):
 ### Backend selection
 
 Env:
-- `HOSTEDCLAWS_BACKEND=process|podman` (default process)
+- `CLAWPORT_BACKEND=process|podman` (default process)
 
 Process backend:
 - starts: `spawn(openclaw gateway run --dev --allow-unconfigured --bind loopback --port <port> --force)` detached
@@ -66,7 +66,7 @@ Process backend:
 - logs: tails `stdout.log` and `stderr.log`
 
 Podman backend:
-- requires: `HOSTEDCLAWS_IMAGE` and `podman` on PATH
+- requires: `CLAWPORT_IMAGE` and `podman` on PATH
 - start:
   - if container exists -> `podman start claw_<id>`
   - else -> `podman run -d --name claw_<id> ... -p 127.0.0.1:<port>:<port> ... <image> openclaw gateway run ...`
@@ -82,7 +82,7 @@ Podman backend:
 ### Free-tier TTL cleanup
 
 Env:
-- `HOSTEDCLAWS_FREE_TTL_MIN` default 30
+- `CLAWPORT_FREE_TTL_MIN` default 30
 
 - Free claws get `expires_at = now + TTL` at creation time.
 - A cleanup interval (30s) deletes expired free claws:

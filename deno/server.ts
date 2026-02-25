@@ -1,4 +1,4 @@
-// HostedClaws (Deno) — local-only, no sudo.
+// Clawport (Deno) — local-only, no sudo.
 // Dashboard provisions claws as child processes owned by the current user.
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
@@ -10,7 +10,7 @@ const PORT_START = 41000;
 const PORT_END = 41999;
 
 const HOME = Deno.env.get("HOME") ?? ".";
-const BASE_DIR = Deno.env.get("HOSTEDCLAWS_DIR") ?? join(HOME, ".hostedclaws");
+const BASE_DIR = Deno.env.get("CLAWPORT_DIR") ?? join(HOME, ".clawport");
 const CLAWS_DIR = join(BASE_DIR, "claws");
 
 type ClawMeta = {
@@ -256,7 +256,7 @@ function htmlPage(): string {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>HostedClaws (local)</title>
+  <title>Clawport (local)</title>
   <style>
     :root { color-scheme: light dark; }
 
@@ -370,7 +370,7 @@ function htmlPage(): string {
 <body>
   <div class="navbar">
     <div class="nav-left">
-      <div class="title">HostedClaws</div>
+      <div class="title">Clawport</div>
       <div class="muted">local-only</div>
     </div>
     <div class="nav-actions">
@@ -1282,7 +1282,7 @@ async function handler(req: Request): Promise<Response> {
 }
 
 await ensureDir(CLAWS_DIR);
-console.log(`HostedClaws (Deno) listening on http://127.0.0.1:${DASHBOARD_PORT}`);
+console.log(`Clawport (Deno) listening on http://127.0.0.1:${DASHBOARD_PORT}`);
 console.log(`Data dir: ${BASE_DIR}`);
 
 serve(handler, { hostname: "127.0.0.1", port: DASHBOARD_PORT });

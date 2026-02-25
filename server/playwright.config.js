@@ -14,8 +14,8 @@ export default defineConfig({
   },
   webServer: {
     command: REAL
-      ? `DASHBOARD_PORT=${PORT} HOSTEDCLAWS_MOCK=0 HOSTEDCLAWS_DB=./claws.e2e.real.db node server.js`
-      : `DASHBOARD_PORT=${PORT} HOSTEDCLAWS_MOCK=1 HOSTEDCLAWS_DB=./claws.e2e.db HOSTEDCLAWS_BASE_DIR=./.e2e-hostedclaws node server.js`,
+      ? `DASHBOARD_PORT=${PORT} CLAWPORT_MOCK=0 CLAWPORT_DB=./claws.e2e.real.db node server.js`
+      : `DASHBOARD_PORT=${PORT} CLAWPORT_MOCK=1 CLAWPORT_DB=./claws.e2e.db CLAWPORT_BASE_DIR=./.e2e-clawport node server.js`,
     url: `http://127.0.0.1:${PORT}/healthz`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

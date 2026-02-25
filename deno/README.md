@@ -1,10 +1,10 @@
-# HostedClaws (no sudo, local-only) — Deno dashboard
+# Clawport (no sudo, local-only) — Deno dashboard
 
 This variant runs **everything as your user**:
 - dashboard runs on `http://127.0.0.1:3005`
 - each claw is an `openclaw gateway run` process spawned by the dashboard
 - all claw state is isolated via `OPENCLAW_HOME` per claw
-- logs go to files under `~/.hostedclaws/claws/<id>/`
+- logs go to files under `~/.clawport/claws/<id>/`
 
 ## Requirements
 - `deno` installed
@@ -13,7 +13,7 @@ This variant runs **everything as your user**:
 ## Run
 
 ```bash
-cd /home/ev/.openclaw/workspace/hostedclaws/deno
+cd /home/ev/.openclaw/workspace/clawport/deno
 deno run -A server.ts
 ```
 
@@ -21,7 +21,7 @@ Open: http://127.0.0.1:3005
 
 ## Data directory
 
-`~/.hostedclaws/claws/<id>/`
+`~/.clawport/claws/<id>/`
 - `openclaw_home/` (OPENCLAW_HOME for that claw)
 - `meta.json` (port, created, etc)
 - `pid` (current pid)
@@ -33,7 +33,7 @@ Open: http://127.0.0.1:3005
 - spawns:
 
 ```bash
-OPENCLAW_HOME=~/.hostedclaws/claws/<id>/openclaw_home \
+OPENCLAW_HOME=~/.clawport/claws/<id>/openclaw_home \
   openclaw gateway run --dev --allow-unconfigured --bind loopback --port <port> --force
 ```
 

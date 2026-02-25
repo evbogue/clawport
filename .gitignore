@@ -14,9 +14,9 @@ test-results/
 **/pid
 
 # Mock/e2e dirs
-server/.mock-hostedclaws/
-server/.e2e-hostedclaws/
-server/.e2e-hostedclaws.real/
+server/.mock-clawport/
+server/.e2e-clawport/
+server/.e2e-clawport.real/
 
 # OS
 .DS_Store
